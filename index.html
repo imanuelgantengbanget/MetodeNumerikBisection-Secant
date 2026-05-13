@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NumeriCal — Kalkulator Metode Numerik</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head> 
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">∑</span>
+        <div class="logo-text">
+          <span class="logo-main">NumeriCal</span>
+          <span class="logo-sub">Kalkulator Metode Numerik</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-btn active" data-cat="akar">Akar Persamaan</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Pilih Metode</div>
+
+      <div class="method-group" data-cat="akar">
+        <div class="group-label">Akar Persamaan</div>
+        <button class="method-btn active" data-method="biseksi">Biseksi</button>
+        <button class="method-btn" data-method="secant">Secant</button>
+      </div>
+
+      <div class="info-box" id="infoBox">
+        <div class="info-title">ℹ️ Info Metode</div>
+        <div class="info-body" id="infoBody">Pilih metode untuk melihat deskripsi.</div>
+      </div>
+    </aside>
+
+    <!-- CALCULATOR PANEL -->
+    <section class="calc-panel">
+
+      <!-- Input Card -->
+      <div class="calc-card" id="calcCard">
+        <div class="calc-header">
+          <h2 class="calc-title" id="calcTitle">Metode Biseksi</h2>
+          <div class="calc-badge" id="calcBadge">Akar Persamaan</div>
+        </div>
+        <div class="input-area" id="inputArea"></div>
+        <div class="btn-row">
+          <button class="btn-hitung" id="btnHitung"><span class="btn-icon">▶</span> Hitung</button>
+          <button class="btn-reset" id="btnReset">↺ Reset</button>
+          <button class="btn-contoh" id="btnContoh">📋 Contoh</button>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-card" id="resultCard" style="display:none;">
+        <div class="result-header">
+          <h3>📊 Hasil Perhitungan</h3>
+          <button class="btn-copy" id="btnCopy">📋 Salin Hasil</button>
+        </div>
+        <div class="result-main" id="resultMain"></div>
+        <div class="result-table-wrap" id="resultTable"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
